@@ -1,0 +1,298 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday to the Twins !</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #6a0dad, #1e3c72);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      color: black;
+    }
+
+    /* 🔲 BLACK SCREEN OVERLAY */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: opacity 1s ease;
+    }
+
+    /* 💡 SWITCH STYLES */
+    .switch {
+      width: 100px;
+      height: 50px;
+      background: #444;
+      border-radius: 25px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .switch::before {
+      content: "OFF";
+      color: white;
+      position: absolute;
+      left: 12px;
+      top: 13px;
+      font-weight: bold;
+    }
+
+    .switch.on {
+      background: #4caf50;
+    }
+
+    .switch.on::before {
+      content: "ON";
+      left: 35px;
+    }
+
+    .switch-circle {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      transition: left 0.3s;
+    }
+
+    .switch.on .switch-circle {
+      left: 55px;
+    }
+
+    .hidden-content {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+
+    .show-content {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Cake, Timer, and Content styling from earlier */
+    .cake {
+      margin: 60px auto 0;
+      width: 180px;
+      height: auto;
+      position: relative;
+    }
+
+    .cake-layer {
+      width: 100%;
+      height: 50px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .layer1 { background: #fda4ba; }
+    .layer2 { background: #ff85a2; }
+    .layer3 { background: #ff6e97; }
+
+    .icing {
+      width: 100%;
+      height: 12px;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      margin-top: -6px;
+    }
+
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: #ffd700;
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .flame {
+      width: 14px;
+      height: 14px;
+      background: orange;
+      border-radius: 50%;
+      position: absolute;
+      top: -72px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.3s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.8; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    #timer {
+      background: #ffffff;
+      color: black;
+      font-size: 1.6em;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+      margin-top: 30px;
+      margin-bottom: 40px;
+      display: inline-block;
+    }
+
+    .message {
+      font-size: 1.5em;
+      margin: 30px 0;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+      color: black;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    .images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .images img {
+      width: 48%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .sparkles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background: url('https://i.postimg.cc/tJLBxTwv/306e2af6b90410cb180f48e90143c8c6.gif');
+      opacity: 0.4;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌌 Sparkles Background -->
+  <div class="sparkles"></div>
+
+  <!-- 🔲 Intro Switch Screen -->
+  <div class="overlay" id="introOverlay">
+    <div class="switch" id="powerSwitch">
+      <div class="switch-circle"></div>
+    </div>
+  </div>
+
+  <!-- 🎂 Hidden Content (Revealed on switch) -->
+  <div id="mainContent" class="hidden-content">
+
+    <div class="container">
+      <div class="message">hi, this website is dedicated to hold a message from your classmates for the twin's birthday.</div>
+      
+       </div>
+    <div class="container">
+      <div class="message">Happy birthday to the autistic twins,hope yall get taller yall are too short 😭,anyways wish for some height bro.
+      <br>
+      -askar.</div>
+      <div class="message">HAPPY BIRTHDAY TO THE COOLEST TWINS IVE EVER KNOWN IN MY LIFE!! LOVE YOU GUYS SO MUCH, I WISH THIS YEAR TREATS YOU BETTER AND BRINGS YOU ALOT OF MOMENTS OF JOYYY!! 💗💗💗💗💗💗💗💗💗💗
+      <br>
+      -mariam.</div>
+       <div class="message">Happy birthday kinzyyyy and  faridaaaaa 🥰🎉really my favorite twins actually thank you guys for every single moment we spent together and I wish we make more I hope to stay friends forever love you gurlsssss sweet 16 ❤️❤️.
+          <br>
+          -moreen.</div>
+           <div class="message">Happy birthday to my favorite twins!! I love you both so much.
+<br>
+Kinzy, you’re crazy in the best way, fun and wild, but so smart when it really matters.
+<br>
+Farida, you’re so mature and calm, yet you still have the sweetest kid inside you. You’re so different, so special, and I’m really lucky to have you both!!!!❤️❤️
+           <br>-molly.</div>
+                  <div class="message">Happy birthday to the dof3a twins who don’t look like sisters 7ata 
+Kinzy that always plays block blast more than she eats
+Farida that looks too charismatic, but when you get too close to some one you’re not that charisma any more
+Love u guys so much 
+To more and more gossiping and tahyeess😍
+<br>
+-daniella.</div>
+      <div class="message">Happy Birthday to my beautiful twins 🎂💕
+I honestly don’t even know where to start, because words sometimes feel too small to describe how much you both mean to me
+ Having you in my life is one of those things I’m always grateful for, even on days I forget to say it out loud
+You’re not just friends to me  you’re comfort, laughter, support, and safety 
+You’re the people I can be myself around without pretending, without explaining, without fear
+ With u everything feels lighter Even the bad days feel easier when I know I have u by my side
+What I love most is how different and similar you are at the same time
+ Each of you has your own light, your own way of loving, caring, and being there  and together you make something really special 
+U  balance each other, and somehow you balance me too
+Thank you for every laugh, every deep talk, every random moment, and every time you stayed when you didn’t have to 
+Thank you for loving me in ways that feel real and pure Friendship like this is rare, and I never take it for granted
+On your birthday, I wish you happiness that stays, dreams that come true, and a life full of love  the kind you give so easily to others I hope you always remember how loved you are, not just today, but every single day.
+I’m so proud to call you my friends. Happy Birthday, Farida and Kinzy💞I love you both more than you know 🤍✨.
+      <br>
+      -rawan.</div>
+      <div class="message">Kinzy w farida ba7bkm awy awy w bgd mn a7la el nas el 3rfthm, enjoy your day w i love you
+      <br>
+      -julia.</div>
+    
+      <div class="message">Happy birthday, kinzy! Enjoy your day to the max💗🌷.
+Insha'allah good things are coming ✨️ 🌷.  Happy birthday, hottie!!! 🌸✨️
+<br>
+Happy birthday, farida!🍀💗 Enjoy your day to the max and dont let anything bother you. You deserve good things✨️✨️✨️
+<br>
+happy birthday, cutie pie!!🌸🩷🩷🩷
+      <br>
+      -sahoora.</div>
+        <div class="message">I hope your birthday is still going to be good inshallah,have fun.
+      <br>
+      -askar again.</div>
+  
+  
+    
+    </div>
+  </div>
+
+ 
+
+  <!-- 🔌 Switch Logic -->
+  <script>
+    const switchEl = document.getElementById('powerSwitch');
+    const overlay = document.getElementById('introOverlay');
+    const content = document.getElementById('mainContent');
+
+    switchEl.addEventListener('click', () => {
+      switchEl.classList.add('on');
+      setTimeout(() => {
+        overlay.style.opacity = 0;
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          content.classList.add('show-content');
+        }, 1000);
+      }, 500);
+    });
+  </script>
+</body>
+</html>
